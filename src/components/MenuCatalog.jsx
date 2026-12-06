@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import FilterBar from './FilterBar.jsx';
 import ProductList from './ProductList.jsx';
+import { filterProduk } from '../data/produk.js';
 
 export default function MenuCatalog({ produk, onTambahKeranjang }) {
   const [filter, setFilter] = useState('Semua');
-  const produkTerlihat = filter === 'Semua'
-    ? produk
-    : produk.filter((item) => item.kategori === filter);
+  const produkTerlihat = filterProduk(produk, filter);
 
   return (
     <section className="py-5" id="menu">

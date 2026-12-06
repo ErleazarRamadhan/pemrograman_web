@@ -8,3 +8,11 @@ export const produkAwal = [
 ];
 
 export const rupiah = (jumlah) => new Intl.NumberFormat('id-ID').format(jumlah);
+
+export function hitungTotal(keranjang) {
+  return keranjang.reduce((jumlah, item) => jumlah + item.harga * item.jumlah, 0);
+}
+
+export function filterProduk(produk, kategori) {
+  return kategori === 'Semua' ? produk : produk.filter((item) => item.kategori === kategori);
+}

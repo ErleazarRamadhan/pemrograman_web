@@ -6,7 +6,7 @@ import Footer from './components/Footer.jsx';
 import UlasanSection from './components/UlasanSection.jsx';
 import AdminPage from './components/AdminPage.jsx';
 import AuthForm from './components/AuthForm.jsx';
-import { rupiah } from './data/produk.js';
+import { hitungTotal, rupiah } from './data/produk.js';
 import { getProduk, tambahProduk, ubahProduk, hapusProduk } from './api/produk.js';
 
 export default function App() {
@@ -18,7 +18,7 @@ export default function App() {
   const [keranjang, setKeranjang] = useState([]);
   const [pesananTerkirim, setPesananTerkirim] = useState(false);
   const meja = new URLSearchParams(window.location.search).get('meja');
-  const total = keranjang.reduce((jumlah, item) => jumlah + item.harga * item.jumlah, 0);
+  const total = hitungTotal(keranjang);
 
   async function muatProduk() {
     setStatus('loading');

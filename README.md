@@ -33,6 +33,47 @@ Aplikasi katalog dan pemesanan coffee shop NISCALA. Frontend React menampilkan m
 
 Buka `http://localhost:5173` untuk katalog. Klik **Admin**, buat akun, lalu masuk untuk mengelola menu. Endpoint `POST /auth/register` dan `POST /auth/login` menerima `email` dan `password`. Gunakan `accessToken` dari login pada header `Authorization: Bearer <token>` untuk menambah, mengubah, dan menghapus produk.
 
+## Bab 12 · Testing dan optimisasi performa
+
+Jalankan `npm test` dari folder utama. Jest menjalankan enam unit test dengan pola Arrange–Act–Assert. Kedua fungsi dipakai langsung oleh katalog dan ringkasan pesanan.
+
+| Fungsi | Kontrak | Kasus uji |
+| --- | --- | --- |
+| `hitungTotal(keranjang)` | Menjumlahkan `harga × jumlah` untuk seluruh baris tanpa mengubah keranjang. Keranjang tanpa item menghasilkan 0. | Beberapa item dengan kuantitas berbeda, item gratis, keranjang kosong. |
+| `filterProduk(produk, kategori)` | Memilih produk yang cocok dengan kategori, mempertahankan urutan dan isi daftar asal. Pilihan `Semua` menampilkan seluruh produk, kategori yang tidak dikenal menghasilkan daftar kosong. | Filter Kopi tanpa mutasi, pilihan Semua, kategori Teh yang tidak tersedia. |
+
+### Audit halaman utama
+
+Lighthouse 13.7.0 dijalankan melalui CLI dengan Chrome, preset mobile dan throttling bawaan. Kedua audit membuka halaman utama di `http://localhost:5173/` pada build produksi Vite dengan backend yang sama dan enam produk tersedia. Untuk baseline, folder `img/` disalin ke `dist/img/` agar URL JPG versi awal dapat dimuat oleh preview produksi. Build hasil optimisasi menyertakan aset WebP secara otomatis.
+
+Untuk mengulang audit, jalankan backend seperti pada petunjuk di atas, lalu jalankan `npm run build` dan `npm run preview -- --host localhost --port 5173 --strictPort` dari folder utama. Port 5173 harus tersedia dan sesuai dengan origin yang diizinkan oleh CORS backend.
+
+| Metrik | Sebelum | Sesudah |
+| --- | ---: | ---: |
+| Skor Performance | 95/100 | 100/100 |
+| First Contentful Paint | 1,5 dtk | 0,9 dtk |
+| Largest Contentful Paint | 2,9 dtk | 1,9 dtk |
+| Speed Index | 1,5 dtk | 0,9 dtk |
+| Total Blocking Time | 0 ms | 0 ms |
+| Cumulative Layout Shift | 0 | 0 |
+| Total transfer selama audit | 537 KiB | 186 KiB |
+
+Temuan audit awal dan perubahan yang diterapkan:
+
+1. **Pengiriman gambar.** Lighthouse memperkirakan penghematan 233 KiB. Enam gambar bawaan dikompresi ke WebP dengan lebar maksimal 480 px, dari 457 KiB menjadi 119 KiB untuk seluruh set aset. Gambar kartu memakai `loading="lazy"` agar pemuatannya dapat ditunda sampai mendekati viewport. Audit mencatat enam permintaan gambar sebelum optimisasi dan lima sesudahnya, serta tidak lagi menandai peluang penghematan ukuran gambar.
+2. **Permintaan yang menghambat render.** Bootstrap berasal dari CDN saat baseline. CSS Bootstrap sekarang dibundel bersama CSS aplikasi agar browser tidak perlu membuka koneksi ke CDN. Estimasi waktu penghambatan turun dari 930 ms menjadi 300 ms.
+3. **Penemuan gambar LCP.** Gambar utama dimuat langsung dengan `fetchpriority="high"` dan ukuran intrinsik. LCP turun sekitar satu detik. Lighthouse masih menandai penemuan gambar LCP karena markup gambar muncul setelah aplikasi React berjalan.
+
+Angka di atas berasal dari satu run per versi. Ukuran aset gambar mengacu pada semua foto katalog, sedangkan total transfer mengacu pada permintaan yang tercatat selama audit halaman utama.
+
+### Bukti pengerjaan
+
+- [Hasil Jest · 6 test lulus](docs/screenshots/bab12/unit-test.png)
+- [Lighthouse sebelum optimisasi](docs/screenshots/bab12/lighthouse-sebelum.png)
+- [Lighthouse sesudah optimisasi](docs/screenshots/bab12/lighthouse-sesudah.png)
+- [Tampilan desktop · 1440 px](docs/screenshots/bab12/desktop.png)
+- [Tampilan mobile · 390 px](docs/screenshots/bab12/mobile.png)
+
 ## REST API Produk
 
 | Metode | Endpoint | Operasi |
