@@ -7,7 +7,8 @@ export default function UlasanSection() {
   return (
     <section className="py-5" id="ulasan">
       <div className="container">
-        <h2 className="mb-4">Ulasan pelanggan</h2>
+        <h2 className="mb-2">Ulasan pelanggan</h2>
+        <p className="text-secondary mb-4">Contoh ulasan menu dan suasana NISCALA.</p>
 
         {status === 'loading' && (
           <div className="text-center py-4" role="status">
@@ -32,8 +33,7 @@ export default function UlasanSection() {
               <div className="col" key={ulasan.id}>
                 <article className="card h-100 border-0 shadow-sm">
                   <div className="card-body">
-                    <h3 className="h6 text-capitalize">{ulasan.name}</h3>
-                    <p className="small text-secondary mb-2">{ulasan.email}</p>
+                    <h3 className="h6">{ulasan.name}</h3>
                     <p className="mb-0">{ulasan.body}</p>
                   </div>
                 </article>

@@ -68,11 +68,11 @@ Angka di atas berasal dari satu run per versi. Ukuran aset gambar mengacu pada s
 
 ### Bukti pengerjaan
 
-- [Hasil Jest · 6 test lulus](docs/screenshots/bab12/unit-test.png)
-- [Lighthouse sebelum optimisasi](docs/screenshots/bab12/lighthouse-sebelum.png)
-- [Lighthouse sesudah optimisasi](docs/screenshots/bab12/lighthouse-sesudah.png)
-- [Tampilan desktop · 1440 px](docs/screenshots/bab12/desktop.png)
-- [Tampilan mobile · 390 px](docs/screenshots/bab12/mobile.png)
+- [Hasil Jest · 6 test lulus](docs/screenshots/bab12-unit-test.png)
+- [Lighthouse sebelum optimisasi](docs/screenshots/bab12-lighthouse-sebelum.png)
+- [Lighthouse sesudah optimisasi](docs/screenshots/bab12-lighthouse-sesudah.png)
+- [Tampilan desktop · 1440 px](docs/screenshots/bab12-desktop.png)
+- [Tampilan mobile · 390 px](docs/screenshots/bab12-mobile.png)
 
 ## REST API Produk
 
@@ -92,7 +92,7 @@ Contoh permintaan ada di [produk.http](backend/produk.http). Untuk menguji persi
 - Memfilter menu menurut kategori.
 - Melihat detail menu dan menambah item ke ringkasan pesanan.
 - Mengaitkan pesanan dengan nomor meja melalui URL QR, misalnya `/?meja=5`.
-- Menampilkan ulasan pelanggan secara asinkron dari JSONPlaceholder dengan status loading, sukses, error, dan tombol coba lagi.
+- Menampilkan contoh ulasan pelanggan dalam bahasa Indonesia secara asinkron dengan status loading, sukses, error, dan tombol coba lagi.
 - Mengarahkan pesanan take away ke kasir.
 - Tampilan responsif yang melanjutkan identitas visual project sebelumnya.
 
@@ -124,7 +124,7 @@ Data menu tersimpan di PostgreSQL. Ringkasan pesanan disimpan sementara di brows
 
 ### Konsumsi API
 
-Aplikasi mengambil maksimal enam ulasan dari endpoint `https://jsonplaceholder.typicode.com/comments?_limit=6`. JSONPlaceholder dipilih sebagai mock API gratis untuk menampilkan contoh ulasan pelanggan pada website coffee shop tanpa memerlukan API key.
+Aplikasi mengambil enam contoh ulasan berbahasa Indonesia dari `src/data/ulasan.json`. Data contoh mencakup menu dan suasana NISCALA.
 
 Fungsi `ambilUlasan()` pada `src/hooks/useUlasan.js` mengambil data menggunakan `fetch()`, lalu mengatur status `loading`, `success`, atau `error`. Komponen `src/components/UlasanSection.jsx` menampilkan spinner saat loading, daftar kartu ulasan saat berhasil, serta pesan gagal dan tombol **Coba Lagi** saat terjadi error.
 

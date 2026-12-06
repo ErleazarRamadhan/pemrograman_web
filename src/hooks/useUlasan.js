@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const URL_ULASAN = 'https://jsonplaceholder.typicode.com/comments?_limit=6';
+const URL_ULASAN = new URL('../data/ulasan.json', import.meta.url);
 
 export function useUlasan() {
   const [data, setData] = useState([]);

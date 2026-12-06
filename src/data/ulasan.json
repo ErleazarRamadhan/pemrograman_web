@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Cappuccino yang lembut",
+    "body": "Rasa kopinya tetap terasa dan busa susunya lembut. Pas diminum hangat sambil menikmati croissant."
+  },
+  {
+    "id": 2,
+    "name": "Tempat nyaman untuk belajar",
+    "body": "Suasananya tenang saat saya datang sore hari. Saya bisa membaca sambil menikmati Niscala Latte."
+  },
+  {
+    "id": 3,
+    "name": "Kopi gula aren pas manisnya",
+    "body": "Rasa gula arennya tidak menutupi rasa kopi. Enak diminum dingin setelah makan siang."
+  },
+  {
+    "id": 4,
+    "name": "Croissant renyah",
+    "body": "Bagian luarnya renyah, sementara isian cokelatnya lembut. Porsinya pas untuk teman ngopi."
+  },
+  {
+    "id": 5,
+    "name": "Tiramisu ringan",
+    "body": "Krimnya lembut, dengan sedikit rasa pahit dari kakao. Manisnya cukup dan tidak bikin enek."
+  },
+  {
+    "id": 6,
+    "name": "Pastry kismis cocok untuk sarapan",
+    "body": "Saya suka perpaduan kismis dan kustar di Pain au Raisin. Enak dipasangkan dengan cappuccino."
+  }
+]
