@@ -139,3 +139,11 @@ Simpan tangkapan layar berikut di `docs/screenshots/`:
 ### Repository
 
 https://github.com/ErleazarRamadhan/pemrograman_web
+
+## Draf menu AI (Pekan 13)
+
+Tambahkan `GROQ_API_KEY=...` di `backend/.env` dan mulai ulang backend. Key dapat dibuat di [Groq Console](https://console.groq.com/keys). Secara opsional, isi `GROQ_MODEL` jika model bawaan `llama-3.1-8b-instant` tidak tersedia pada akun.
+
+Masuk ke Admin, isi catatan menu, lalu pilih **Buat draf AI**. Periksa dan lengkapi form, kemudian klik **Tambah** untuk menyimpan. Tanpa key, fitur tambah manual tetap tersedia.
+
+[Diagram dan rancangan](docs/Rancangan-Pekan-13.md) · [Laporan dan bukti pengujian (PDF)](docs/Tugas-Pekan-13-Integrasi-AI.pdf)

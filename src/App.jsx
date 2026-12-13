@@ -7,7 +7,7 @@ import UlasanSection from './components/UlasanSection.jsx';
 import AdminPage from './components/AdminPage.jsx';
 import AuthForm from './components/AuthForm.jsx';
 import { hitungTotal, rupiah } from './data/produk.js';
-import { getProduk, tambahProduk, ubahProduk, hapusProduk } from './api/produk.js';
+import { getProduk, tambahProduk, ubahProduk, hapusProduk, buatDrafProduk } from './api/produk.js';
 
 export default function App() {
   const [produk, setProduk] = useState([]);
@@ -76,7 +76,7 @@ export default function App() {
           </div>
           {status === 'error'
           ? <div className="container py-5"><p className="alert alert-danger">{pesanError}</p><button className="btn btn-primary" type="button" onClick={muatProduk}>Coba lagi</button></div>
-          : <AdminPage produk={produk} onTambah={handleTambah} onUbah={handleUbah} onHapus={handleHapus} />}
+          : <AdminPage produk={produk} onTambah={handleTambah} onUbah={handleUbah} onHapus={handleHapus} onDraf={(catatan) => buatDrafProduk(catatan, accessToken)} />}
         </>}
         <Footer />
       </>

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import ProductForm from './ProductForm.jsx';
 import { rupiah } from '../data/produk.js';
 
-export default function AdminPage({ produk, onTambah, onUbah, onHapus }) {
+export default function AdminPage({ produk, onTambah, onUbah, onHapus, onDraf }) {
   const [diedit, setDiedit] = useState(null);
   const [error, setError] = useState('');
 
@@ -32,7 +32,7 @@ export default function AdminPage({ produk, onTambah, onUbah, onHapus }) {
 
   return (
     <main>
-      <ProductForm key={diedit ? diedit.id : 'baru'} awal={diedit} onSimpan={simpan} onBatal={() => { setDiedit(null); setError(''); }} error={error} />
+      <ProductForm key={diedit ? diedit.id : 'baru'} awal={diedit} onSimpan={simpan} onBatal={() => { setDiedit(null); setError(''); }} error={error} onDraf={onDraf} />
       <section className="py-5">
         <div className="container">
           <h2 className="h3 mb-3">Kelola katalog</h2>

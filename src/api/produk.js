@@ -23,6 +23,7 @@ async function request(path, options = {}, token) {
 
 export const getProduk = () => request('/produk');
 export const tambahProduk = (data, token) => request('/produk', { method: 'POST', body: JSON.stringify(data) }, token);
+export const buatDrafProduk = (catatan, token) => request('/produk/draf-ai', { method: 'POST', body: JSON.stringify({ catatan }) }, token);
 export const ubahProduk = (id, data, token) => request(`/produk/${id}`, { method: 'PATCH', body: JSON.stringify(data) }, token);
 export const hapusProduk = (id, token) => request(`/produk/${id}`, { method: 'DELETE' }, token);
 export const kirimKredensial = (aksi, data) => request(`/auth/${aksi}`, { method: 'POST', body: JSON.stringify(data) });
