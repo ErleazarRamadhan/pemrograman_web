@@ -1,4 +1,6 @@
-const BASE = 'http://localhost:3000';
+const BASE = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '')
+  || (import.meta.env.DEV ? 'http://localhost:3000' : '');
+if (!BASE) throw new Error('Isi VITE_API_URL sebelum build frontend.');
 
 async function request(path, options = {}, token) {
   let res;

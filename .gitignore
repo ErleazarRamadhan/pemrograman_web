@@ -2,4 +2,6 @@ node_modules/
 dist/
 .vite/
 *.tsbuildinfo
-/backend/.env
+.env
+.env.*
+!.env.example

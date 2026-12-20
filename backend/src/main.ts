@@ -1,13 +1,22 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import helmet from 'helmet';
-import { AppModule } from './app.module';
+import { AppModule, ObserveInstrument } from './app.module';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, {
+    ...(process.env.OBSERVE_APP_KEY && process.env.OBSERVE_APP_SECRET
+      ? { instrument: ObserveInstrument }
+      : {}),
+  });
   app.use(helmet());
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
-  app.enableCors({ origin: 'http://localhost:5173' });
-  await app.listen(process.env.PORT ?? 3000);
+  const frontend = process.env.FRONTEND_URL?.trim();
+  if (!frontend && process.env.NODE_ENV === 'production') {
+    throw new Error('FRONTEND_URL wajib diisi di production.');
+  }
+  const origin = new URL(frontend || 'http://localhost:5173').origin;
+  app.enableCors({ origin: [origin] });
+  await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
 }
 bootstrap();
