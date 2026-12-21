@@ -54,6 +54,7 @@ export class DrafProdukController {
     }
 
     const gagal = 'Draf AI gagal dibuat. Coba lagi atau isi menu secara manual.';
+    const model = process.env.GROQ_MODEL?.trim() || 'openai/gpt-oss-20b';
     let response: Response;
     try {
       response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -61,8 +62,9 @@ export class DrafProdukController {
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
         signal: AbortSignal.timeout(10000),
         body: JSON.stringify({
-          model: process.env.GROQ_MODEL?.trim() || 'llama-3.1-8b-instant',
-          max_completion_tokens: 400,
+          model,
+          ...(model.startsWith('openai/gpt-oss-') ? { reasoning_effort: 'low', include_reasoning: false } : {}),
+          max_completion_tokens: 1024,
           temperature: 0,
           response_format: { type: 'json_object' },
           messages: [
@@ -85,6 +87,10 @@ export class DrafProdukController {
     }
     const payload = response.ok ? await response.json().catch(() => null) : null;
     if (!payload) throw new BadGatewayException(gagal);
-    return normalizeDraf(payload.choices?.[0]?.message?.content);
+    const draf = normalizeDraf(payload.choices?.[0]?.message?.content);
+    if (Object.values(draf).every(value => value === '' || value === null)) {
+      throw new BadGatewayException(gagal);
+    }
+    return draf;
   }
 }
