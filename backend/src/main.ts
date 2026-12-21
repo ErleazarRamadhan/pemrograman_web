@@ -9,7 +9,8 @@ async function bootstrap() {
       ? { instrument: ObserveInstrument }
       : {}),
   });
-  const helmet = helmetModule.default;
+  // Helmet exposes different type declarations for ESM and CommonJS.
+  const helmet: unknown = helmetModule.default;
   if (typeof helmet !== 'function') throw new TypeError('Invalid Helmet export');
   app.use(helmet());
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
