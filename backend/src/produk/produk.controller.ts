@@ -1,8 +1,8 @@
 import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, UseGuards } from '@nestjs/common';
-import { JwtGuard } from '../auth/jwt.guard';
-import { ProdukService } from './produk.service';
-import { CreateProdukDto } from './dto/create-produk.dto';
-import { UpdateProdukDto } from './dto/update-produk.dto';
+import { JwtGuard } from '../auth/jwt.guard.js';
+import { ProdukService } from './produk.service.js';
+import { CreateProdukDto } from './dto/create-produk.dto.js';
+import { UpdateProdukDto } from './dto/update-produk.dto.js';
 
 @Controller('produk')
 export class ProdukController {

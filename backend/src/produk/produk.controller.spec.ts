@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { JwtService } from '@nestjs/jwt';
-import { ProdukController } from './produk.controller';
-import { ProdukService } from './produk.service';
+import { ProdukController } from './produk.controller.js';
+import { ProdukService } from './produk.service.js';
 
 describe('ProdukController', () => {
   let controller: ProdukController;

@@ -1,9 +1,9 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateProdukDto } from './dto/create-produk.dto';
-import { UpdateProdukDto } from './dto/update-produk.dto';
-import { Produk } from './entities/produk.entity';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateProdukDto } from './dto/create-produk.dto.js';
+import { UpdateProdukDto } from './dto/update-produk.dto.js';
+import { Produk } from './entities/produk.entity.js';
 
 @Injectable()
 export class ProdukService {

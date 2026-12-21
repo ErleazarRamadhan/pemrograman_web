@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { AuthModule } from '../auth/auth.module';
-import { PrismaService } from '../prisma/prisma.service';
-import { ProdukService } from './produk.service';
-import { ProdukController } from './produk.controller';
-import { DrafProdukController } from './draf-produk.controller';
+import { AuthModule } from '../auth/auth.module.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { ProdukService } from './produk.service.js';
+import { ProdukController } from './produk.controller.js';
+import { DrafProdukController } from './draf-produk.controller.js';
 
 @Module({
   imports: [AuthModule],

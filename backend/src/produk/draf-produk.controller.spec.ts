@@ -1,4 +1,4 @@
-import { normalizeDraf } from './draf-produk.controller';
+import { normalizeDraf } from './draf-produk.controller.js';
 
 describe('normalizeDraf', () => {
   const kosong = { nama: '', kategori: null, harga: null, deskripsi: '', tersedia: null };

@@ -4,7 +4,7 @@ import {
 } from '@nestjs/common';
 import { Transform } from 'class-transformer';
 import { IsString, Length } from 'class-validator';
-import { JwtGuard } from '../auth/jwt.guard';
+import { JwtGuard } from '../auth/jwt.guard.js';
 
 class DrafProdukDto {
   @Transform(({ value }) => typeof value === 'string' ? value.trim() : value)
