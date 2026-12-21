@@ -1,6 +1,6 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import helmet from 'helmet';
+import * as helmetModule from 'helmet';
 import { AppModule, ObserveInstrument } from './app.module.js';
 
 async function bootstrap() {
@@ -9,6 +9,8 @@ async function bootstrap() {
       ? { instrument: ObserveInstrument }
       : {}),
   });
+  const helmet = helmetModule.default;
+  if (typeof helmet !== 'function') throw new TypeError('Invalid Helmet export');
   app.use(helmet());
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
   const frontend = process.env.FRONTEND_URL?.trim();
